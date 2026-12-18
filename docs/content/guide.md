@@ -1,39 +1,40 @@
 ---
 title: "Guide"
 description: "How to use Essai: installation, task files, evaluation runs, overlap checks and comparison with uncertainty. Outline; coming soon."
-summary: "From a task file and a pinned model to a result with its record and its uncertainty."
-lede: "How a task file and a pinned model become a result that someone else can repeat, with its record and its uncertainty."
+summary: "Evaluation of a pinned model on a defined task, including the run record and the uncertainty of the result."
+lede: "The guide describes how to evaluate a pinned model on a specified task, document the run for replication and report the uncertainty of the result."
 outlineTitle: "Planned chapters"
 outline:
   - id: installation
     title: "Installation"
-    text: "Installing a released version, and the optional extras that bring in model libraries only when they are needed."
+    text: "Install a released version and add the optional model libraries only if they are required."
   - id: first-evaluation
     title: "A first evaluation"
-    text: "Deterministic evaluation of a tiny local model on a synthetic task, on CPU."
+    text: "Evaluate a tiny local model deterministically on a synthetic task using the CPU."
   - id: tasks
     title: "Writing a task"
-    text: "Task definitions as versioned files: inputs, references, metric, and the exact prompt or scoring procedure."
+    text: "Specify the inputs, references, metric and exact prompt or scoring procedure in a versioned task file."
   - id: runs
     title: "Running an evaluation"
-    text: "Runs against a model pinned to a commit hash, with fixed seeds and decoding settings."
+    text: "Pin the model to a commit hash and keep the seeds and decoding settings fixed during evaluation."
   - id: outputs
     title: "Run record and per-item outputs"
-    text: "What Essai writes for every run, following the [Fonderie run record](https://fonderie-dev.github.io/website/methode/#the-run-record), and how to read the per-item outputs."
+    text: "Examine the information recorded for each run in accordance with the [Fonderie run record](https://fonderie-dev.github.io/website/methode/#the-run-record) and interpret the outputs for individual items."
   - id: overlap
     title: "Train–test overlap"
-    text: "Checking evaluation items against a training manifest from [Affinage](https://fonderie-dev.github.io/fonderie-affinage/) before a result is reported."
+    text: "Before reporting a result, check the evaluation items for overlap with the training manifest from [Affinage](https://fonderie-dev.github.io/fonderie-affinage/)."
   - id: comparison
     title: "Comparing models"
-    text: "Comparison across models, revisions and [Burin](https://fonderie-dev.github.io/fonderie-burin/) edits on the same tasks."
+    text: "Use the same tasks to compare models, model revisions and changes made with [Burin](https://fonderie-dev.github.io/fonderie-burin/)."
   - id: uncertainty
     title: "Reporting with uncertainty"
-    text: "Bootstrap intervals instead of single numbers, and how to read them."
+    text: "Report and interpret bootstrap intervals in place of isolated point estimates."
 ---
 
 ## Available now: install from source
 
-There is no release yet. The scaffold installs from a clone of the repository:
+A release is not yet available. To install and test the current scaffold,
+clone the repository and run the following commands.
 
 ```sh
 git clone https://github.com/fonderie-dev/fonderie-essai.git
@@ -42,4 +43,4 @@ python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
-The tests need neither a GPU nor downloads.
+The tests require neither a GPU nor downloads.
